@@ -1,0 +1,4 @@
+﻿Source\Studio1GroupProject\Private\Dungeon\Characters\S1DungeonDuoCharacter.cpp
+Source\Studio1GroupProject\Private\Dungeon\Framework\S1DungeonDuoGameMode.cpp
+Source\Studio1GroupProject\Public\Dungeon\Characters\S1DungeonDuoCharacter.h
+Source\Studio1GroupProject\Public\Dungeon\Framework\S1DungeonDuoGameMode.h
