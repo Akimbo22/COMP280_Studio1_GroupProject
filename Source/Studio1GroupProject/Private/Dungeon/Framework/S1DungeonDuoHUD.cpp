@@ -24,6 +24,7 @@
 #include "Widgets/Text/STextBlock.h"
 #include "Input/Reply.h"
 #include "Styling/CoreStyle.h"
+#include "S1DungeonGameState.h"
 
 void AS1DungeonDuoHUD::DrawHUD()
 {
@@ -57,6 +58,8 @@ void AS1DungeonDuoHUD::DrawHUD()
     DrawText(FString::Printf(TEXT("%d / %d"), FMath::CeilToInt(Pawn->GetCurrentHealth()), FMath::RoundToInt(Pawn->GetMaxHealth())), FLinearColor::White, X+9*Scale,Y+25*Scale,GEngine->GetSmallFont(),Scale);
     if (const AS1DungeonPlayerState* State = PlayerOwner->GetPlayerState<AS1DungeonPlayerState>())
         DrawText(FString::Printf(TEXT("XP: %d     LEVEL: %d"), State->GetXp(), State->GetCharacterLevel()), FLinearColor(0.5f,0.82f,1.f), X,Y+53*Scale,GEngine->GetSmallFont(),Scale*1.1f);
+    if (const AS1DungeonGameState* GS = GetWorld() ? GetWorld()->GetGameState<AS1DungeonGameState>() : nullptr)
+        DrawText(FString::Printf(TEXT("TEAM SCORE: %d"), GS->TeamScore), FLinearColor(0.93f, 0.82f, 0.58f, 1.f), X + 145 * Scale, Y + 53 * Scale, GEngine->GetSmallFont(), Scale * 1.1f);
     if (Pawn->IsDuoGameOver()) ShowGameOver();
     else if (Pawn->IsDuoDead()) DrawText(TEXT("DOWNED - Teammate can revive you with R"), FLinearColor(1.f,.45f,.25f), X,Y+87*Scale,GEngine->GetSmallFont(),Scale*1.2f);
     else if (Pawn->HasNearbyDownedAlly()) DrawText(TEXT("R - Revive teammate (50% HP)"), FLinearColor(.45f,1.f,.55f), X,Y+87*Scale,GEngine->GetSmallFont(),Scale*1.2f);
