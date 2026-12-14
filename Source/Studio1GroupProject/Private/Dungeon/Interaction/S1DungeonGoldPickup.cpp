@@ -6,6 +6,7 @@
 #include "S1DungeonDuoCharacter.h"
 #include "Engine/StaticMesh.h"
 #include "UObject/ConstructorHelpers.h"
+#include "S1DungeonGameState.h"
 
 AS1DungeonGoldPickup::AS1DungeonGoldPickup()
 {
@@ -74,6 +75,11 @@ void AS1DungeonGoldPickup::OnOverlapBegin(
         }
         return; // Never grant XP from a health potion, even at full HP.
     }
+
+    //Aware 1 Score if collected
+    if (AS1DungeonGameState* GS = GetWorld() ? GetWorld()->GetGameState<AS1DungeonGameState>() : nullptr)
+        GS->AddTeamScore(1);
+
     // Get our custom Player State.
     AS1DungeonPlayerState* CustomPlayerState =
         OtherPawn->GetPlayerState<AS1DungeonPlayerState>();
