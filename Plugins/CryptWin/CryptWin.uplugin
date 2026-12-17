@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 4,
+  "VersionName": "1.3",
+  "FriendlyName": "Crypt Game Win",
+  "Description": "Two-stage collectible victory presentation with one-shot fanfare, desert background, ending music, restart and quit.",
+  "Category": "Gameplay",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "CryptWin",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
